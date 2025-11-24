@@ -1,0 +1,254 @@
+{
+    "metadata": {
+        "title": {
+            "default": "Wenzebdd - La Marketplace de Bandundu-ville",
+            "template": "%s | Wenzebdd"
+        },
+        "description": "Wenzebdd est la marketplace locale de Bandundu-ville : repérez ce qui se vend autour de vous, comparez les prix en quelques gestes et discutez directement avec les vendeurs. Sans commission, sans compte bancaire, juste du commerce de proximité digitalisé entre Wenzeurs et Wenziens.",
+        "keywords": [
+            "Wenzebdd",
+            "Bandundu-ville",
+            "Bandundu RDC",
+            "marketplace Bandundu",
+            "marché en ligne Bandundu",
+            "achat vente Bandundu",
+            "petites annonces Bandundu",
+            "commerce local Bandundu",
+            "marketplace locale RDC",
+            "marché local en ligne",
+            "annonces gratuites Bandundu",
+            "produits neufs et occasion",
+            "Wenzeur",
+            "Wenzien",
+            "Wenziste",
+            "recherche de produits",
+            "comparaison de prix",
+            "contact direct vendeur",
+            "commerce de proximité",
+            "plateforme mobile Bandundu"
+        ],
+        "openGraph": {
+            "siteName": "Wenzebdd",
+            "locale": "fr_FR",
+            "type": "website"
+        },
+        "twitter": {
+            "card": "summary_large_image",
+            "creator": "@NartrixSoft"
+        }
+    },
+    "footer": {
+        "brand": {
+            "description": "Wenzebdd est la place de marché digitale de Bandundu-ville : trouvez ce qui se vend en ville, comparez les prix et discutez directement avec les vendeurs depuis votre téléphone, avant de vous rencontrer en vrai."
+        },
+        "navigation": {
+            "title": "Navigation",
+            "links": [
+                {
+                    "label": "Parcourir les produits",
+                    "href": "/produits"
+                },
+                {
+                    "label": "Catégories",
+                    "href": "/categories"
+                },
+                {
+                    "label": "Vendre un article",
+                    "href": "/produits/nouveau"
+                },
+                {
+                    "label": "Mon compte",
+                    "href": "/compte"
+                }
+            ]
+        },
+        "help": {
+            "title": "Aide & Infos",
+            "links": [
+                {
+                    "label": "À propos de Wenzebdd",
+                    "href": "/a-propos"
+                },
+                {
+                    "label": "Questions fréquentes (FAQ)",
+                    "href": "/faq"
+                },
+                {
+                    "label": "Support & Contact",
+                    "href": "/support"
+                },
+                {
+                    "label": "Conditions d'utilisation",
+                    "href": "#"
+                }
+            ]
+        },
+        "contact": {
+            "title": "Contact",
+            "address": "Bandundu-ville, RDC",
+            "email": "contact@wenzebdd.com",
+            "phone": "+243 00 000 00 00"
+        },
+        "copyright": "© {year} Wenzebdd. Tous droits réservés."
+    },
+    "about": {
+        "title": "À propos de Wenzebdd",
+        "subtitle": "La marketplace qui connecte vraiment les vendeurs et les acheteurs de Bandundu-ville.",
+        "concept": {
+            "quote": "Au lieu de traverser toute la ville pour « voir d’abord », cherchez, comparez et discutez directement depuis votre téléphone, puis décidez où vous déplacer.",
+            "description": "Wenzebdd est né d'une idée simple : transformer le marché local de Bandundu en un espace plus clair, plus rapide et plus accessible. Nous ne gérons ni votre argent ni vos paiements. Nous sommes un outil pour :",
+            "points": [
+                "Voir rapidement quels produits sont disponibles à Bandundu-ville",
+                "Contacter les vendeurs directement, sans intermédiaire",
+                "Organiser la rencontre et la transaction comme dans la vraie vie, mais en mieux préparé"
+            ]
+        },
+        "roles": {
+            "title": "Qui utilise Wenzebdd ?",
+            "items": [
+                {
+                    "title": "Wenzeur",
+                    "description": "La personne qui vend un produit. Commerçant, boutiquier, vendeur de quartier ou particulier : Wenzebdd devient votre vitrine en ligne."
+                },
+                {
+                    "title": "Wenzien",
+                    "description": "La personne qui cherche ou achète. Vous voyez ce qui est disponible, comparez les prix et contactez les vendeurs sans tourner en rond dans toute la ville."
+                },
+                {
+                    "title": "Wenziste",
+                    "description": "Tout utilisateur de la plateforme. Avec un seul compte, vous pouvez être vendeur aujourd’hui, acheteur demain, et rester connecté à ce qui se passe à Bandundu."
+                }
+            ]
+        },
+        "features": {
+            "title": "Ce que tu peux faire avec Wenzebdd",
+            "buyer": {
+                "title": "En tant qu'acheteur",
+                "items": [
+                    "Parcourir les produits disponibles à Bandundu-ville sans quitter votre chaise",
+                    "Filtrer par catégorie, prix, date de publication ou produits en vedette",
+                    "Consulter des fiches produits claires avec photos, prix et description",
+                    "Ouvrir une discussion privée avec le vendeur pour poser toutes vos questions"
+                ]
+            },
+            "seller": {
+                "title": "En tant que vendeur",
+                "items": [
+                    "Créer une vitrine en ligne gratuitement pour vos produits",
+                    "Ajouter des articles avec photos, prix, description et détails pratiques",
+                    "Recevoir des messages d’acheteurs intéressés directement dans l’application",
+                    "Mettre à jour, mettre en pause ou supprimer vos annonces à tout moment depuis votre tableau de bord"
+                ]
+            }
+        }
+    },
+    "faq": {
+        "title": "Questions Fréquentes",
+        "subtitle": "Les réponses aux questions que se posent le plus souvent les Wenzeurs et les Wenziens.",
+        "sections": [
+            {
+                "title": "Paiements & Sécurité",
+                "description": "Comprendre comment se passent les transactions et comment rester prudent.",
+                "items": [
+                    {
+                        "question": "Est-ce que Wenzebdd gère les paiements ?",
+                        "answer": "Non. Wenzebdd n'est ni une banque ni un service de mobile money. Nous ne touchons jamais à votre argent et nous ne prenons aucune commission sur vos ventes."
+                    },
+                    {
+                        "question": "Comment payer un vendeur ?",
+                        "answer": "Le paiement se fait directement entre vous et le vendeur, comme dans la vraie vie. Vous convenez d'un rendez-vous, vous vérifiez le produit, puis vous payez (en espèces ou via mobile money) selon ce que vous avez décidé ensemble."
+                    },
+                    {
+                        "question": "Est-ce sûr d'acheter sur Wenzebdd ?",
+                        "answer": "Wenzebdd facilite la mise en relation, mais la prudence reste essentielle. Ne payez jamais tout à l'avance sans avoir vu le produit. Choisissez un lieu public et fréquenté pour vos rendez-vous, et si quelque chose vous semble suspect, laissez tomber."
+                    }
+                ]
+            },
+            {
+                "title": "Messagerie",
+                "description": "Tout ce qu'il faut savoir pour discuter avec les autres utilisateurs.",
+                "items": [
+                    {
+                        "question": "Comment contacter un vendeur ?",
+                        "answer": "Sur chaque fiche produit, un bouton permet d’envoyer un message. Un simple clic ouvre une conversation privée avec le vendeur, où vous pouvez poser vos questions ou négocier les détails."
+                    },
+                    {
+                        "question": "Comment savoir si mon message a été lu ?",
+                        "answer": "Dans la discussion, un petit indicateur change d'état pour montrer si le message a été envoyé, distribué et lu. Vous voyez aussi l’heure du dernier message et un badge indique le nombre de messages non lus."
+                    }
+                ]
+            },
+            {
+                "title": "Vendre sur Wenzebdd",
+                "description": "Lancer et gérer votre vitrine en ligne.",
+                "items": [
+                    {
+                        "question": "Est-ce gratuit de vendre ?",
+                        "answer": "Oui. La création de compte et la publication d’annonces sont totalement gratuites pour le moment. Profitez-en pour tester la plateforme et vous faire connaître."
+                    },
+                    {
+                        "question": "Comment publier une annonce ?",
+                        "answer": "1. Créez un compte ou connectez-vous.\n2. Cliquez sur le bouton « Vendre » ou « Nouveau produit ».\n3. Remplissez le formulaire (titre, prix, photos, description, détails pratiques).\n4. Validez : votre produit devient visible pour les utilisateurs de Bandundu-ville."
+                    },
+                    {
+                        "question": "Puis-je modifier mon annonce après publication ?",
+                        "answer": "Oui. Depuis votre tableau de bord (\"Mon Compte\" > \"Dashboard\"), vous pouvez modifier le prix, le texte, les images ou désactiver une annonce si le produit est déjà vendu."
+                    }
+                ]
+            }
+        ]
+    },
+    "support": {
+        "title": "Besoin d'aide ?",
+        "subtitle": "Une question, un souci, une idée d’amélioration ? Contactez-nous, on vous répond.",
+        "channels": [
+            {
+                "title": "Email",
+                "description": "Réponse généralement sous 24h",
+                "action": "contact@wenzebdd.com",
+                "type": "email"
+            },
+            {
+                "title": "Téléphone",
+                "description": "Lun-Sam, 8h–18h (heure locale)",
+                "action": "+243 00 000 00 00",
+                "type": "phone"
+            },
+            {
+                "title": "Chat",
+                "description": "Support en direct depuis l’application",
+                "action": "Démarrer une discussion",
+                "type": "chat"
+            }
+        ],
+        "form": {
+            "title": "Envoyez-nous un message",
+            "description": "Expliquez-nous votre problème ou votre question. Nous analyserons la situation et nous vous répondrons dans les meilleurs délais.",
+            "fields": {
+                "name": "Nom complet",
+                "email": "Email",
+                "subject": "Sujet",
+                "message": "Message"
+            },
+            "submit": "Envoyer le message"
+        }
+    },
+    "errors": {
+        "notFound": {
+            "title": "Page introuvable",
+            "description": "La page que vous cherchez n'existe pas (ou n'existe plus). Elle a peut-être été déplacée ou renommée.",
+            "actions": {
+                "home": "Retour à l'accueil",
+                "search": "Rechercher un produit"
+            }
+        },
+        "serverError": {
+            "title": "Une erreur est survenue",
+            "description": "Un problème technique est survenu côté serveur. Nos équipes ont été notifiées et travaillent à le résoudre.",
+            "actions": {
+                "retry": "Réessayer",
+                "home": "Retour à l'accueil"
+            }
+        }
+    }
+}
