@@ -21,6 +21,7 @@ interface ProductCardProps {
         image: string
         location: string
         isNew?: boolean
+        is_liked?: boolean
         seller?: {
             name: string
             avatar: string
@@ -55,6 +56,7 @@ export function ProductCard({ product }: ProductCardProps) {
                         )}
                         <LikeButton
                             productId={product.id}
+                            initialLiked={product.is_liked}
                             className="absolute right-2 top-2"
                         />
                     </div>

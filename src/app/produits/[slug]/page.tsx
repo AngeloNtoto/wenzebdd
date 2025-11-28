@@ -110,6 +110,21 @@ export default async function ProductPage({ params }: ProductPageProps) {
     product.category_id
   );
 
+  // Check if user liked the product
+  const { data: { user } } = await supabase.auth.getUser();
+  let isLiked = false;
+  
+  if (user) {
+    const { data: likeData } = await supabase
+      .from("product_likes")
+      .select("product_id")
+      .eq("user_id", user.id)
+      .eq("product_id", product.id)
+      .single();
+    
+    isLiked = !!likeData;
+  }
+
   return (
     <div className="container mx-auto px-4 py-8">
       <ViewTracker productId={product.id} />
@@ -206,6 +221,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               <div className="flex gap-2">
                 <LikeButton
                   productId={product.id}
+                  initialLiked={isLiked}
                   variant="default"
                 />
                 <ShareButton

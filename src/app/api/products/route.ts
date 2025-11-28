@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/client"
+import { createClient } from "@/lib/supabase/server"
 import { NextResponse } from "next/server"
 
 export async function GET(request: Request) {
@@ -10,14 +10,17 @@ export async function GET(request: Request) {
         const search = searchParams.get("search")
         const sort = searchParams.get("sort") || "newest"
 
-        const supabase = createClient()
+        const supabase = await createClient()
         
-            let query = supabase
-              .from("products")
-              .select(
-                "*, seller:profiles!products_seller_id_fkey(full_name, avatar_url)",
-                { count: "exact" }
-              );
+        // Get current user for likes
+        const { data: { user } } = await supabase.auth.getUser()
+        
+        let query = supabase
+            .from("products")
+            .select(
+            "*, seller:profiles!products_seller_id_fkey(full_name, avatar_url)",
+            { count: "exact" }
+            );
 
 
         // --- FILTRE CATEGORY ---
@@ -86,8 +89,27 @@ export async function GET(request: Request) {
             )
         }
 
+        // Fetch user likes if logged in
+        let likedProductIds: string[] = []
+        if (user && data && data.length > 0) {
+            const { data: likes } = await supabase
+                .from("product_likes")
+                .select("product_id")
+                .eq("user_id", user.id)
+                .in("product_id", data.map(p => p.id))
+            
+            if (likes) {
+                likedProductIds = likes.map(l => l.product_id)
+            }
+        }
+
+        const productsWithLikes = data?.map((product: any) => ({
+            ...product,
+            is_liked: likedProductIds.includes(product.id)
+        }))
+
         return NextResponse.json({
-            data,
+            data: productsWithLikes,
             metadata: {
                 page,
                 limit,

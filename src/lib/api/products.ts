@@ -21,6 +21,9 @@ export interface Product {
   updated_at?: string | number | Date;
   views?: number;
   likes?: number;
+  is_liked?: boolean;
+  is_promoted?: boolean;
+  promotion_price?: number;
   seller?: {
     full_name: string;
     avatar_url: string;
@@ -192,6 +195,32 @@ export async function getRecommendedProducts(userId?: string, limit = 10) {
 
   if (error) return [];
 
+  if (error) return [];
+
+  return data as Product[];
+}
+
+export async function getPromotedProducts(limit = 5) {
+  const supabase = createClient();
+
+  const { data, error } = await supabase
+    .from("products")
+    .select(
+      `
+            *,
+            seller:profiles!products_seller_id_fkey(full_name, avatar_url)
+        `
+    )
+    .eq("status", "active")
+    .eq("is_promoted", true)
+    .order("created_at", { ascending: false })
+    .limit(limit);
+
+  if (error) {
+    console.error("Error fetching promoted products:", error);
+    return [];
+  }
+
   return data as Product[];
 }
 
@@ -281,4 +310,19 @@ export async function incrementProductView(productId: string) {
   if (error) {
     console.error("Error incrementing view:", error);
   }
+}
+
+export async function getUserLikedProductIds(userId: string) {
+  const supabase = createClient();
+  const { data, error } = await supabase
+    .from("product_likes")
+    .select("product_id")
+    .eq("user_id", userId);
+
+  if (error) {
+    console.error("Error fetching user likes:", error);
+    return [];
+  }
+
+  return data.map((like) => like.product_id) as string[];
 }
