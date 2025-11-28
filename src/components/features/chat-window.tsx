@@ -198,14 +198,14 @@ export function ChatWindow({
                             size="md"
                             className="h-8 w-8 md:h-10 md:w-10"
                         />
-                        <span className="absolute bottom-0 right-0 h-2.5 w-2.5 md:h-3 md:w-3 rounded-full bg-green-500 border-2 border-background animate-pulse" />
+                        {isOnline?(<span className="absolute bottom-0 right-0 h-2.5 w-2.5 md:h-3 md:w-3 rounded-full bg-green-500 border-2 border-background animate-pulse" />):null}
                     </div>
                     <div>
                         <p className="font-semibold text-sm leading-none">
                             {otherUser.full_name}
                         </p>
                         <p className="text-[10px] md:text-xs text-muted-foreground mt-0.5 md:mt-1 font-medium">
-                            En ligne
+                            {isOnline ? "En ligne" : "Hors ligne"}
                         </p>
                     </div>
                 </div>
