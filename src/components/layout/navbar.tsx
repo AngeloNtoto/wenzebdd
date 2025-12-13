@@ -40,87 +40,107 @@ export function Navbar() {
     }, [])
 
     return (
-        <header className="sticky top-0 z-50 hidden w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 md:block">
-            <div className="container mx-auto flex h-16 items-center justify-between px-4">
-                {/* Logo */}
-                <Link href="/" className="flex items-center gap-2">
-                    <div className="relative h-20 w-30 aspect-[3/1]">
-                        <Image
-                            src="/logo/logo_paner_orange.png"
-                            alt="Wenzebdd Logo"
-                            className="object-contain"
-                            fill
-                            sizes="(max-width: 768px) 120px, 150px"
-                            priority
-                        />
-                    </div>
-                </Link>
+        <header className="sticky top-0 z-50 hidden w-full border-b bg-background/80 backdrop-blur-md md:block">
+            <div className="container mx-auto flex h-20 items-center justify-between px-6">
+                {/* Logo & Brand */}
+                <div className="flex items-center gap-8">
+                    <Link href="/" className="flex items-center gap-2 group">
+                        <div className="relative h-12 w-32 transition-transform duration-300 group-hover:scale-105">
+                            <Image
+                                src="/logo/logo_paner_orange.png"
+                                alt="Wenzebdd Logo"
+                                className="object-contain"
+                                fill
+                                sizes="150px"
+                                priority
+                            />
+                        </div>
+                    </Link>
 
-                {/* Navigation Links */}
-                <nav className="flex items-center gap-6 ml-6">
-                    <Link href="/produits" className={cn(
-                        "text-sm font-medium transition-colors hover:text-primary",
-                        pathname.startsWith("/produits") ? "text-foreground" : "text-muted-foreground"
-                    )}>
-                        Produits
-                    </Link>
-                    <Link href="/categories" className={cn(
-                        "text-sm font-medium transition-colors hover:text-primary",
-                        pathname.startsWith("/categories") ? "text-foreground" : "text-muted-foreground"
-                    )}>
-                        Catégories
-                    </Link>
-                    {isAdmin && (
-                        <Link href="/admin" className="flex items-center gap-1 text-sm font-bold text-orange-600 animate-pulse">
-                            <span className="text-lg">🔥</span> Admin
+                    {/* Navigation Links - Clean & Professional */}
+                    <nav className="hidden lg:flex items-center gap-8">
+                        <Link href="/produits" className={cn(
+                            "text-sm font-medium transition-colors hover:text-primary relative py-2",
+                            pathname.startsWith("/produits") 
+                                ? "text-primary after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:bg-primary" 
+                                : "text-muted-foreground hover:text-foreground"
+                        )}>
+                            Produits
                         </Link>
-                    )}
-                </nav>
+                        <Link href="/categories" className={cn(
+                            "text-sm font-medium transition-colors hover:text-primary relative py-2",
+                            pathname.startsWith("/categories") 
+                                ? "text-primary after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:bg-primary" 
+                                : "text-muted-foreground hover:text-foreground"
+                        )}>
+                            Catégories
+                        </Link>
+                        {isAdmin && (
+                            <Link href="/admin" className="flex items-center gap-1.5 text-sm font-bold text-orange-600 bg-orange-50 px-3 py-1 rounded-full border border-orange-100 animate-pulse">
+                                <span>🔥</span> Admin
+                            </Link>
+                        )}
+                    </nav>
+                </div>
 
-                {/* Search Bar */}
-                <div className="mx-4 flex-1 max-w-md">
-                    <div className="relative">
-                        <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                {/* Search Bar - Centered & Refined */}
+                <div className="flex-1 max-w-md mx-8">
+                    <div className="relative group">
+                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
                         <Input
                             type="search"
-                            placeholder="Rechercher un produit..."
-                            className="w-full bg-background pl-8 md:w-[300px] lg:w-[400px]"
+                            placeholder="Rechercher à Bandundu..."
+                            className="w-full bg-muted/50 border-transparent pl-10 h-10 rounded-full focus:bg-background focus:border-primary/20 transition-all focus:ring-2 focus:ring-primary/10 hover:bg-muted"
                         />
                     </div>
                 </div>
 
-                {/* Actions */}
-                <div className="flex items-center gap-4">
-                    <ModeToggle />
+                {/* Actions - Prioritized & Grouped */}
+                <div className="flex items-center gap-3">
+                    {/* Primary Actions Group */}
+                    <div className="flex items-center gap-1 border-r pr-3 mr-1 border-border/50">
+                        <Button variant="ghost" size="icon" asChild className="relative hover:bg-primary/10 hover:text-primary transition-colors h-10 w-10">
+                            <Link href="/messages" title="Messages">
+                                <MessageCircle className="h-5 w-5" />
+                                {unreadCount > 0 && (
+                                    <span className="absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white shadow-sm ring-2 ring-background animate-in zoom-in">
+                                        {unreadCount}
+                                    </span>
+                                )}
+                            </Link>
+                        </Button>
+                        
+                        <div className="relative">
+                           <NotificationsDropdown />
+                           {/* Badge logic is handled inside dropdown, assuming it has one. If not, we might need to wrappers it. 
+                               But looking at previous file, it seems self-contained. */}
+                        </div>
+                    </div>
 
-                    <NotificationsDropdown />
-
-                    <CartSheet />
-
-                    <Button variant="ghost" size="icon" asChild className="relative">
-                        <Link href="/messages">
-                            <MessageCircle className="h-5 w-5" />
-                            {unreadCount > 0 && (
-                                <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-destructive text-[10px] font-bold text-white animate-in zoom-in">
-                                    {unreadCount}
-                                </span>
-                            )}
-                            <span className="sr-only">Messages</span>
-                        </Link>
-                    </Button>
-
-                    <Button variant="ghost" size="icon" asChild>
+                    {/* Secondary Actions */}
+                    <div className="flex items-center gap-2">
                         <Link href="/compte">
-                            <User className="h-5 w-5" />
-                            <span className="sr-only">Compte</span>
+                             <Button variant="ghost" className="hidden lg:flex items-center gap-2 font-medium">
+                                <User className="h-4 w-4" />
+                                <span>Compte</span>
+                             </Button>
+                             <Button variant="ghost" size="icon" className="lg:hidden">
+                                <User className="h-5 w-5" />
+                             </Button>
                         </Link>
-                    </Button>
 
-                    <Button asChild>
-                        <Link href="/produits/nouveau">
-                            Vendre
-                        </Link>
-                    </Button>
+                        <CartSheet />
+
+                        <Button asChild className="ml-2 font-bold shadow-sm bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 border-none">
+                            <Link href="/produits/nouveau">
+                                Vendre
+                            </Link>
+                        </Button>
+                        
+                        <div className="ml-2">
+                            <ModeToggle />
+                        </div>
+                    </div>
                 </div>
             </div>
         </header>

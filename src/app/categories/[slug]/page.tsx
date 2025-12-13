@@ -23,9 +23,30 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
         }
     }
 
+    // Mots-clés populaires par catégorie (simulé pour l'exemple, à affiner)
+    const categoryKeywords = {
+        "electronique": ["iphone", "samsung", "tecno", "infinix", "ordinateur hp", "tv écran plat"],
+        "mode": ["bazin", "pagne", "perruque", "chaussures nike", "sac à main"],
+        "vehicules": ["toyota", "bajaj", "moto", "voiture occasion"],
+        "immobilier": ["maison à louer", "terrain à vendre", "parcelle"],
+        "services": ["emploi", "plombier", "electricien"]
+    }
+
+    const specificKeywords = categoryKeywords[slug as keyof typeof categoryKeywords] || []
+
     return {
         title: `${category.name} | Wenzebdd`,
-        description: `Découvrez les meilleurs produits de la catégorie ${category.name} sur Wenzebdd.`,
+        description: `Découvrez les meilleurs produits de la catégorie ${category.name} sur Wenzebdd : ${specificKeywords.join(', ')} et bien plus à Bandundu-ville.`,
+        keywords: [
+            category.name,
+            `acheter ${category.name}`,
+            `${category.name} bandundu`,
+            `prix ${category.name}`,
+            `${category.name} pas cher`,
+            "vente en ligne",
+            "bandundu",
+            ...specificKeywords
+        ]
     }
 }
 

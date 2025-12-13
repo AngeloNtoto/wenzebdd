@@ -1,6 +1,29 @@
+import { Metadata } from "next"
 import Link from "next/link"
 import { categories } from "@/data/categories"
 import { Card, CardContent } from "@/components/ui/card"
+
+export const metadata: Metadata = {
+    title: "Catégories | Wenzebdd",
+    description: "Explorez toutes les catégories de produits sur Wenzebdd: Tech, Mode, Maison, Véhicules, Immobilier et Services à Bandundu-ville.",
+    alternates: {
+        canonical: "/categories",
+    },
+    keywords: [
+        "catégories produits",
+        "achat en ligne",
+        "tecno",
+        "infinix",
+        "iphone",
+        "samsung",
+        "mode femme",
+        "mode homme",
+        "véhicules occasion",
+        "immobilier bandundu",
+        "services à domicile",
+        "wenzebdd catégories"
+    ]
+}
 
 export default function CategoriesPage() {
     return (

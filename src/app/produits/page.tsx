@@ -4,7 +4,32 @@ import { createClient } from "@/lib/supabase/server"
 
 export const metadata: Metadata = {
     title: "Tous les produits | Wenzebdd",
-    description: "Parcourez tous les produits disponibles sur Wenzebdd. Filtrez par catégorie, prix et localisation.",
+    description: "Parcourez tous les produits disponibles sur Wenzebdd. Filtrez par catégorie, prix et localisation à Bandundu-ville.",
+    alternates: {
+        canonical: "/produits",
+    },
+    keywords: [
+        "acheter bandundu",
+        "vendre bandundu",
+        "produits occasion bandundu",
+        "produits neufs bandundu",
+        "marché en ligne bandundu",
+        "prix bandundu",
+        "bon coin bandundu",
+        "trouver produit bandundu",
+        "commerce en ligne rdc",
+        "wenzebdd produits",
+        "smartphone bandundu",
+        "vêtements bandundu",
+        "électroménager bandundu",
+        "bon marché",
+        "pas cher",
+        "achat sécurisé",
+        "technologie",
+        "mode",
+        "maison",
+        "véhicules"
+    ]
 }
 
 export const dynamic = 'force-dynamic'
@@ -49,13 +74,20 @@ export default async function ProductsPage() {
         price: p.price || 0,
         currency: p.currency || "FC",
         image: imageUrl || "",
+        image_url: imageUrl || "", // Added to satisfy interface
         location: p.location || "Bandundu",
         isNew: p.is_new || false,
+        is_new: p.is_new || false, // Added to satisfy interface
+        category_id: p.category_id,
+        seller_id: p.seller_id,
+        created_at: p.created_at,
         is_promoted: true,
         promotion_price: p.promotion_price,
         seller: p.seller ? {
           name: p.seller.full_name || "Vendeur",
+          full_name: p.seller.full_name || "Vendeur", // Added for completeness if needed
           avatar: p.seller.avatar_url || "",
+          avatar_url: p.seller.avatar_url || "", // Added for completeness if needed
           role: p.seller.role
         } : undefined
       };

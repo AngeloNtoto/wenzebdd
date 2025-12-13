@@ -1,14 +1,27 @@
 import { MetadataRoute } from "next";
 
-export default function robots(): MetadataRoute.Robots {
-    const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://127.0.0.1:3000";
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://wenzebdd.vercel.app";
 
+export default function robots(): MetadataRoute.Robots {
     return {
-        rules: {
-            userAgent: "*",
-            allow: "/",
-            disallow: ["/api/", "/compte/", "/dashboard/"],
-        },
-        sitemap: `${baseUrl}/sitemap.xml`,
+        rules: [
+            {
+                userAgent: "Googlebot",
+                allow: "/",
+                disallow: ["/api/", "/compte/", "/dashboard/", "/admin/"],
+            },
+            {
+                userAgent: "Bingbot",
+                allow: "/",
+                disallow: ["/api/", "/compte/", "/dashboard/", "/admin/"],
+            },
+            {
+                userAgent: "*",
+                allow: "/",
+                disallow: ["/api/", "/compte/", "/dashboard/", "/admin/", "/login", "/register", "/forgot-password", "/reset-password"],
+            },
+        ],
+        sitemap: `${APP_URL}/sitemap.xml`,
+        host: APP_URL,
     };
 }

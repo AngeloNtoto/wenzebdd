@@ -26,18 +26,18 @@ export function Footer() {
                             {footer.brand.description}
                         </p>
                         <div className="flex gap-4">
-                            <Link href="#" className="text-muted-foreground hover:text-primary transition-colors">
+                            <a href={footer.contact.social.facebook} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
                                 <Facebook className="h-5 w-5" />
                                 <span className="sr-only">Facebook</span>
-                            </Link>
-                            <Link href="#" className="text-muted-foreground hover:text-primary transition-colors">
+                            </a>
+                            <a href={footer.contact.social.instagram} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
                                 <Instagram className="h-5 w-5" />
                                 <span className="sr-only">Instagram</span>
-                            </Link>
-                            <Link href="#" className="text-muted-foreground hover:text-primary transition-colors">
+                            </a>
+                            <a href={footer.contact.social.twitter} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
                                 <Twitter className="h-5 w-5" />
                                 <span className="sr-only">Twitter</span>
-                            </Link>
+                            </a>
                         </div>
                     </div>
 
@@ -73,18 +73,18 @@ export function Footer() {
                     <div>
                         <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider">{footer.contact.title}</h3>
                         <ul className="space-y-3 text-sm">
-                            <li className="flex items-start gap-3 text-muted-foreground">
-                                <MapPin className="h-5 w-5 shrink-0 text-primary" />
+                            <li className="flex items-start gap-3 text-muted-foreground group">
+                                <MapPin className="h-4 w-4 shrink-0 text-primary mt-0.5 group-hover:text-primary/80 transition-colors" />
                                 <span>{footer.contact.address}</span>
                             </li>
-                            <li className="flex items-center gap-3 text-muted-foreground">
-                                <Mail className="h-5 w-5 shrink-0 text-primary" />
+                            <li className="flex items-center gap-3 text-muted-foreground group">
+                                <Mail className="h-4 w-4 shrink-0 text-primary group-hover:text-primary/80 transition-colors" />
                                 <a href={`mailto:${footer.contact.email}`} className="hover:text-primary transition-colors">
                                     {footer.contact.email}
                                 </a>
                             </li>
-                            <li className="flex items-center gap-3 text-muted-foreground">
-                                <Phone className="h-5 w-5 shrink-0 text-primary" />
+                            <li className="flex items-center gap-3 text-muted-foreground group">
+                                <Phone className="h-4 w-4 shrink-0 text-primary group-hover:text-primary/80 transition-colors" />
                                 <a href={`tel:${footer.contact.phone}`} className="hover:text-primary transition-colors">
                                     {footer.contact.phone}
                                 </a>

@@ -3,6 +3,8 @@
 import Link from "next/link"
 import { ChevronRight, Home } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { BreadcrumbList, WithContext } from "schema-dts"
+import { JsonLd } from "@/components/seo/json-ld"
 
 interface BreadcrumbItem {
   label: string
@@ -21,8 +23,22 @@ export function ProductBreadcrumbs({ items = [], className }: ProductBreadcrumbs
     ...items,
   ]
 
+  const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://wenzebdd.vercel.app";
+
+  const breadcrumbSchema: WithContext<BreadcrumbList> = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: breadcrumbs.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.label,
+      item: `${APP_URL}${item.href}`
+    }))
+  }
+
   return (
     <nav aria-label="Breadcrumb" className={cn("flex items-center gap-2 text-sm", className)}>
+      <JsonLd data={breadcrumbSchema} />
       <Link 
         href="/" 
         className="flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors"

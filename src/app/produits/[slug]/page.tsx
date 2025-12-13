@@ -11,6 +11,7 @@ import { AddToCartButton } from "@/components/features/add-to-cart-button";
 import { getSimilarProducts } from "@/lib/api/products";
 import { UserAvatar } from "@/components/ui/user-avatar";
 import { ViewTracker } from "@/components/features/view-tracker";
+import { JsonLd, generateProductSchema } from "@/components/seo/json-ld";
 
 interface ProductPageProps {
   params: Promise<{
@@ -67,6 +68,21 @@ export async function generateMetadata({ params }: ProductPageProps) {
         product.description || `Achetez ${product.title} sur Wenzebdd.`,
       images: [ogImage],
     },
+    keywords: [
+      product.title,
+      `acheter ${product.title}`,
+      `prix ${product.title}`,
+      `${product.title} bandundu`,
+      `${product.title} moins cher`,
+      `${product.title} occasion`,
+      `${product.title} neuf`,
+      `trouver ${product.title}`,
+      `vente ${product.title}`,
+      "wenzebdd",
+      "marketplace bandundu",
+      "commerce en ligne",
+      "achat sécurisé"
+    ]
   };
 }
 
@@ -125,8 +141,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
     isLiked = !!likeData;
   }
 
+  // Ensure APP_URL is defined
+  const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://wenzebdd.vercel.app";
+  const productSchema = generateProductSchema(product, APP_URL);
+
   return (
     <div className="container mx-auto px-4 py-8">
+      <JsonLd data={productSchema} />
       <ViewTracker productId={product.id} />
       <div className="grid gap-8 lg:grid-cols-3 lg:gap-12">
         {/* Image principale */}
@@ -139,6 +160,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
               }
               alt={product.title}
               className="h-full w-full object-cover hover:scale-105 transition-transform duration-500"
+              priority
+              sizes="(max-width: 768px) 100vw, 50vw"
             />
             {product.is_new && (
               <Badge className="absolute left-4 top-4 bg-primary text-primary-foreground px-3 py-1 text-sm shadow-md">
