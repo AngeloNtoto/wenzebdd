@@ -55,11 +55,12 @@ export default function RegisterPage() {
 
     const handleGoogleLogin = async () => {
         setLoading(true)
+        const baseUrl = process.env.NEXT_PUBLIC_APP_URL || window.location.origin
         try {
             const { error } = await supabase.auth.signInWithOAuth({
                 provider: "google",
                 options: {
-                    redirectTo: `${window.location.origin}/auth/callback`,
+                    redirectTo: `${baseUrl}/auth/callback`,
                 },
             })
             if (error) throw error

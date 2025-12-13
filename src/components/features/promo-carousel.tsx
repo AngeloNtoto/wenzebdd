@@ -46,12 +46,18 @@ export function PromoCarousel({ products }: PromoCarouselProps) {
               >
                 {/* Image */}
                 <div className="relative h-16 w-16 sm:h-20 sm:w-20 shrink-0 overflow-hidden rounded-lg border bg-muted">
-                  <Image
-                    src={currentProduct.image_url}
-                    alt={currentProduct.title}
-                    fill
-                    className="object-cover"
-                  />
+                  {currentProduct.image ? (
+                    <Image
+                      src={currentProduct.image}
+                      alt={currentProduct.title}
+                      fill
+                      className="object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center">
+                      <span className="text-2xl">📦</span>
+                    </div>
+                  )}
                   <div className="absolute top-0 left-0 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-br-lg">
                     PROMO
                   </div>

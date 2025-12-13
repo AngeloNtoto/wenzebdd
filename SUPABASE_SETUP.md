@@ -44,7 +44,7 @@ GOOGLE_AI_API_KEY=...
 CHATBOT_MODEL=expert
 
 # Application
-NEXT_PUBLIC_APP_URL=http://localhost:3000
+NEXT_PUBLIC_APP_URL=http://127.0.0.1:3000
 ```
 
 ## Étape 4: Exécuter les migrations de base de données
@@ -71,7 +71,7 @@ NEXT_PUBLIC_APP_URL=http://localhost:3000
 2. Activez le provider Google
 3. Configuration (si vous n'avez pas encore de Google API):
    - Allez sur [Google Cloud Console](https://console.cloud.google.com/)
-   - Créez un nouveau projet  (ou sélectionnez-en un)
+   - Créez un nouveau projet (ou sélectionnez-en un)
    - Activez l'API **Google+ API**
    - Allez dans **APIs & Services** > **Credentials**
    - Cliquez sur **"Create Credentials"** > **"OAuth 2.0 Client ID"**
@@ -182,6 +182,7 @@ L'application devrait maintenant se connecter à Supabase sans erreurs.
 Pour le déploiement en production (ex: Vercel):
 
 1. Ajoutez les variables d'environnement dans Vercel/Netlify/etc:
+
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
    - `SUPABASE_SERVICE_ROLE_KEY`
@@ -190,6 +191,7 @@ Pour le déploiement en production (ex: Vercel):
    - `CHATBOT_MODEL`
 
 2. Dans Supabase, ajoutez votre domaine de production dans:
+
    - **Authentication** > **URL Configuration** > **Site URL**
    - **Authentication** > **URL Configuration** > **Redirect URLs**
 
@@ -198,13 +200,17 @@ Pour le déploiement en production (ex: Vercel):
 ## Troubleshooting
 
 ### Erreur "Invalid API key"
+
 → Vérifiez que les clés dans `.env.local` correspondent à celles dans Supabase
 
 ### Erreur "relation does not exist"
+
 → Vous n'avez pas exécuté les migrations SQL
 
 ### Google OAuth ne fonctionne pas
+
 → Vérifiez que le redirect URI dans Google Cloud Console match exactement celui de Supabase
 
 ### Images ne s'uploadent pas
+
 → Vérifiez les RLS policies du bucket Storage

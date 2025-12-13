@@ -25,12 +25,14 @@ Wenzebdd est une plateforme de marché en ligne locale qui permet aux habitants 
 ## Installation
 
 1. Cloner le repository:
+
 ```bash
 git clone https://github.com/votre-org/wenzebdd.git
 cd wenzebdd
 ```
 
 2. Installer les dépendances:
+
 ```bash
 pnpm install
 ```
@@ -38,18 +40,20 @@ pnpm install
 3. Configurer les variables d'environnement:
 
 Créer un fichier `.env.local` à la racine du projet:
+
 ```bash
-NEXT_PUBLIC_APP_URL=http://localhost:3000
+NEXT_PUBLIC_APP_URL=http://127.0.0.1:3000
 NEXT_PUBLIC_SUPABASE_URL=votre_url_supabase
 NEXT_PUBLIC_SUPABASE_ANON_KEY=votre_cle_supabase
 ```
 
 4. Lancer le serveur de développement:
+
 ```bash
 pnpm dev
 ```
 
-Ouvrir [http://localhost:3000](http://localhost:3000) dans votre navigateur.
+Ouvrir [http://127.0.0.1:3000](http://127.0.0.1:3000) dans votre navigateur.
 
 ## Scripts Disponibles
 
@@ -78,6 +82,7 @@ Ouvrir [http://localhost:3000](http://localhost:3000) dans votre navigateur.
 ## Fonctionnalités Clés
 
 ### Pour les Acheteurs (Wenzeurs)
+
 - Parcourir et rechercher des produits
 - Filtrage par catégorie et prix
 - Ajouter au panier
@@ -85,12 +90,14 @@ Ouvrir [http://localhost:3000](http://localhost:3000) dans votre navigateur.
 - Gestion du compte
 
 ### Pour les Vendeurs (Wenziens)
+
 - Publier et gérer des produits
 - Tableau de bord avec statistiques
 - Messagerie intégrée
 - Gestion des commandes
 
 ### SEO & Performance
+
 - Sitemap dynamique
 - Robots.txt configuré
 - Meta tags optimisés

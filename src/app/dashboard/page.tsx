@@ -25,6 +25,7 @@ import {
     AlertDialogTitle,
     AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
+import { PromotionModal } from "@/components/features/promotion-modal"
 
 export default function DashboardPage() {
     const [stats, setStats] = useState<DashboardStats | null>(null)
@@ -235,6 +236,18 @@ export default function DashboardPage() {
                                                     <Edit className="h-4 w-4" />
                                                 </Link>
                                             </Button>
+
+                                            <PromotionModal 
+                                                product={product} 
+                                                onSuccess={() => {
+                                                    // Refresh list locally to reflect changes immediately
+                                                    setUserProducts(prev => prev.map(p => 
+                                                        p.id === product.id ? { ...p, is_promoted: !p.is_promoted } : p // Simplified update, ideally re-fetch
+                                                    ))
+                                                    // Actually better to reload data to get full fields
+                                                    window.location.reload()
+                                                }} 
+                                            />
 
                                             <AlertDialog>
                                                 <AlertDialogTrigger asChild>

@@ -6,7 +6,9 @@ import { useEffect, useRef } from "react"
 import { useInView } from "framer-motion"
 import { Loader2 } from "lucide-react"
 import { ProductCard, ProductCardSkeleton } from "@/components/features/product-card"
+import { ProductListCard } from "@/components/features/product-list-card"
 import { Button } from "@/components/ui/button"
+import type { ViewMode } from "@/lib/hooks/use-view-mode"
 
 const fetcher = async (url: string) => {
     const res = await fetch(url)
@@ -26,7 +28,11 @@ const fetcher = async (url: string) => {
     return json
 }
 
-export function ProductList() {
+interface ProductListProps {
+    viewMode?: ViewMode
+}
+
+export function ProductList({ viewMode = "grid" }: ProductListProps) {
     const searchParams = useSearchParams()
     const loadMoreRef = useRef<HTMLDivElement | null>(null)
     const isInView = useInView(loadMoreRef)
@@ -104,22 +110,34 @@ export function ProductList() {
                     </Button>
                 </div>
             ) : (
-                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+                <div className={
+                    viewMode === "grid"
+                        ? "grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5"
+                        : "flex flex-col gap-4"
+                }>
                     {products.map((product: any) => {
                         if (!product) return null
-                        return (
+                        
+                        const productData = {
+                            ...product,
+                            image:
+                                product.image_url ||
+                                "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3",
+                            seller: {
+                                name: product.seller?.full_name || "Vendeur",
+                                avatar: product.seller?.avatar_url || "",
+                            },
+                        }
+                        
+                        return viewMode === "grid" ? (
                             <ProductCard
                                 key={product.id}
-                                product={{
-                                    ...product,
-                                    image:
-                                        product.image_url ||
-                                        "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3",
-                                    seller: {
-                                        name: product.seller?.full_name || "Vendeur",
-                                        avatar: product.seller?.avatar_url || "",
-                                    },
-                                }}
+                                product={productData}
+                            />
+                        ) : (
+                            <ProductListCard
+                                key={product.id}
+                                product={productData}
                             />
                         )
                     })}

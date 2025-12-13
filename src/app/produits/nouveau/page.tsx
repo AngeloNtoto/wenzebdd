@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
-import { useForm, Controller } from "react-hook-form"
+import { useForm, Controller, SubmitHandler } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import * as z from "zod"
 import { createClient } from "@/lib/supabase/client"
@@ -31,6 +31,9 @@ const productSchema = z.object({
     commune: z.string().min(2, "La commune est requise"),
     city: z.string().min(2, "La ville est requise"),
     description: z.string().optional(),
+    is_promoted: z.boolean().default(false),
+    promotion_price: z.string().optional(),
+    promotion_ends_at: z.string().optional(),
 })
 
 type ProductFormValues = z.infer<typeof productSchema>
@@ -88,7 +91,7 @@ export default function NewProductPage() {
         setImagePreview(null)
     }
 
-    const onSubmit = async (data: ProductFormValues) => {
+    const onSubmit: SubmitHandler<ProductFormValues> = async (data) => {
         if (!imageFile) {
             toast.error("Veuillez ajouter une image principale")
             return
@@ -139,7 +142,10 @@ export default function NewProductPage() {
                 city: data.city,
                 is_new: data.condition === "new",
                 description: data.description || "",
-                additional_images: []
+                additional_images: [],
+                is_promoted: data.is_promoted,
+                promotion_price: data.promotion_price ? Number(data.promotion_price) : undefined,
+                promotion_ends_at: data.promotion_ends_at ? new Date(data.promotion_ends_at).toISOString() : undefined
             })
 
             toast.success("Produit mis en vente avec succès !")
@@ -239,15 +245,21 @@ export default function NewProductPage() {
                             </div>
                             <div className="space-y-2">
                                 <Label htmlFor="condition">État</Label>
-                                <Select defaultValue="used" onValueChange={(val) => form.setValue("condition", val as "new" | "used")}>
-                                    <SelectTrigger>
-                                        <SelectValue placeholder="Occasion" />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                        <SelectItem value="new">Neuf</SelectItem>
-                                        <SelectItem value="used">Occasion</SelectItem>
-                                    </SelectContent>
-                                </Select>
+                                <Controller
+                                    control={form.control}
+                                    name="condition"
+                                    render={({ field }) => (
+                                        <Select onValueChange={field.onChange} value={field.value}>
+                                            <SelectTrigger>
+                                                <SelectValue placeholder="Occasion" />
+                                            </SelectTrigger>
+                                            <SelectContent>
+                                                <SelectItem value="new">Neuf</SelectItem>
+                                                <SelectItem value="used">Occasion</SelectItem>
+                                            </SelectContent>
+                                        </Select>
+                                    )}
+                                />
                             </div>
                         </div>
 

@@ -6,7 +6,11 @@ import { Search, Loader2 } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 
-export function SearchBar() {
+interface SearchBarProps {
+    className?: string
+}
+
+export function SearchBar({ className }: SearchBarProps) {
     const [query, setQuery] = useState("")
     const [isPending, startTransition] = useTransition()
     const router = useRouter()
@@ -21,7 +25,7 @@ export function SearchBar() {
     }
 
     return (
-        <form onSubmit={handleSearch} className="relative w-full max-w-md">
+        <form onSubmit={handleSearch} className={`relative w-full max-w-md ${className || ""}`}>
             <div className="relative group">
                 <div className="absolute -inset-1 rounded-lg bg-gradient-to-r from-yellow-400 to-pink-600 opacity-25 blur transition duration-1000 group-hover:opacity-75"></div>
                 <div className="relative flex items-center bg-background rounded-lg shadow-xl overflow-hidden">

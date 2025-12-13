@@ -9,7 +9,7 @@ import Image from "next/image";
 import { AnimatedProductGrid } from "@/components/features/animated-product-grid";
 import { Badge } from "@/components/ui/badge";
 
-import { PromoCarousel } from "@/components/features/promo-carousel";
+import { ModernPromo } from "@/components/features/modern-promo";
 
 // Categories data with Lucide icons
 const CATEGORIES = [
@@ -41,14 +41,14 @@ export default async function HomePage() {
     supabase
       .from("products")
       .select("*, seller:profiles!products_seller_id_fkey(full_name, avatar_url)")
-      .eq("status", "active")
+      .eq("status", "published")
       .limit(8),
       
     // Popular
     supabase
       .from("products")
       .select("*, seller:profiles!products_seller_id_fkey(full_name, avatar_url)")
-      .eq("status", "active")
+      .eq("status", "published")
       .order("likes", { ascending: false })
       .limit(8),
 
@@ -56,7 +56,7 @@ export default async function HomePage() {
     supabase
       .from("products")
       .select("*, seller:profiles!products_seller_id_fkey(full_name, avatar_url)")
-      .eq("status", "active")
+      .eq("status", "published")
       .order("created_at", { ascending: false })
       .limit(8),
       
@@ -67,17 +67,21 @@ export default async function HomePage() {
     supabase
       .from("products")
       .select("*, seller:profiles!products_seller_id_fkey(full_name, avatar_url)")
-      .eq("status", "active")
+      .eq("status", "published")
       .eq("is_promoted", true)
       .order("created_at", { ascending: false })
       .limit(5),
   ]);
+
+
 
   // "Pour toi" logic
   const shuffledRecommended = recommendedProducts
     ? [...recommendedProducts].sort(() => 0.5 - Math.random())
     : [];
   
+
+
   if (promotedProducts && promotedProducts.length > 0) {
      promotedProducts.forEach(promo => {
         if (!shuffledRecommended.find(p => p.id === promo.id)) {
@@ -110,10 +114,60 @@ export default async function HomePage() {
   }
 
   const enhanceProducts = (products: any[]) => {
-    return products?.map((p) => ({
-      ...p,
-      is_liked: likedProductIds.includes(p.id),
-    })) || [];
+    return products?.map((p) => {
+      let imageUrl = p.image_url;
+      
+      // Gestion robuste de l'image
+      if (Array.isArray(imageUrl)) {
+        imageUrl = imageUrl[0];
+      } else if (typeof imageUrl === 'string' && imageUrl.startsWith('[')) {
+        try {
+          const parsed = JSON.parse(imageUrl);
+          imageUrl = Array.isArray(parsed) ? parsed[0] : imageUrl;
+        } catch (e) {
+          // Si échec du parsing, on garde la chaîne telle quelle
+        }
+      }
+
+      // Si l'URL est relative (ne commence pas par http), on suppose que c'est un chemin Supabase Storage
+      if (imageUrl && typeof imageUrl === 'string' && !imageUrl.startsWith('http')) {
+         // On construit l'URL publique manuellement si nécessaire
+         // Note: Ceci est une tentative de fallback pour les anciens formats
+         imageUrl = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/products/${imageUrl}`;
+      }
+
+      // Fallback si pas d'image
+      if (!imageUrl || imageUrl === "") {
+        imageUrl = null; 
+      }
+
+      const enhanced = {
+        id: p.id,
+        title: p.title,
+        slug: p.slug,
+        price: p.price || 0,
+        currency: p.currency || "FC",
+        image_url: imageUrl || "",
+        image: imageUrl,
+        location: p.location || "Bandundu",
+        is_new: p.is_new || false,
+        isNew: p.is_new || false,
+        category_id: p.category_id,
+        seller_id: p.seller_id,
+        is_liked: likedProductIds.includes(p.id),
+        is_promoted: p.is_promoted || false,
+        promotion_price: p.promotion_price,
+        created_at: p.created_at || new Date().toISOString(),
+        seller: p.seller ? {
+          full_name: p.seller.full_name || "Vendeur",
+          avatar_url: p.seller.avatar_url || "",
+          name: p.seller.full_name || "Vendeur",
+          avatar: p.seller.avatar_url || "",
+          role: p.seller.role
+        } : undefined
+      };
+      return enhanced;
+    }) || [];
   };
 
   const finalRecommended = enhanceProducts(shuffledRecommended);
@@ -123,8 +177,12 @@ export default async function HomePage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-muted/30 dark:bg-background">
-      {/* 📣 Promo Carousel */}
-      <PromoCarousel products={finalPromoted} />
+      {/* 📣 Promo Banner (Flash Sale) */}
+      <div className="container mx-auto px-4 mt-4 mb-2 relative z-10">
+        <ModernPromo products={finalPromoted} />
+        
+
+      </div>
 
       {/* 🧲 Hero Section (Alibaba Style) */}
       <section className="relative bg-background border-b border-border">
@@ -358,7 +416,7 @@ export default async function HomePage() {
                    </p>
                    <div className="flex flex-wrap gap-4">
                       <Button size="lg" className="bg-white text-gray-900 hover:bg-gray-100 font-bold rounded-full" asChild>
-                         <Link href="/vendre" title="Commencer à vendre">Créer ma boutique</Link>
+                         <Link href="/produits/nouveau" title="Commencer à vendre">Commencer à Vendre</Link>
                       </Button>
                       <Button size="lg" variant="outline" className="border-white/20 text-white hover:bg-white/10 rounded-full" asChild>
                          <Link href="/pro" title="En savoir plus sur les comptes pro">En savoir plus</Link>
@@ -382,3 +440,4 @@ export default async function HomePage() {
     </div>
   );
 }
+

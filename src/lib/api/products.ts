@@ -7,12 +7,14 @@ export interface Product {
   price: number;
   currency: string;
   image_url: string;
+  image?: string; // Alias pour image_url après transformation
   location: string;
   address?: string;
   neighborhood?: string;
   commune?: string;
   city?: string;
   is_new: boolean;
+  isNew?: boolean; // Alias pour is_new après transformation
   category_id: string;
   seller_id: string;
   description?: string;
@@ -24,9 +26,13 @@ export interface Product {
   is_liked?: boolean;
   is_promoted?: boolean;
   promotion_price?: number;
+  promotion_ends_at?: string | number | Date;
   seller?: {
     full_name: string;
     avatar_url: string;
+    name?: string; // Alias pour full_name après transformation
+    avatar?: string; // Alias pour avatar_url après transformation
+    role?: string;
   };
 }
 

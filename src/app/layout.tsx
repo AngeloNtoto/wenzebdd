@@ -10,11 +10,12 @@ import { BottomNav } from "@/components/layout/bottom-nav";
 import { Toaster } from "sonner";
 import { ClientLayout } from "@/components/layout/client-layout";
 import { Footer } from "@/components/layout/footer";
+import { Analytics } from "@vercel/analytics/next"
 
 // ✅ Contenu centralisé dans le JSON
 import siteContent from "@/data/site-content.json";
 
-const APP_URL = "https://wenzebdd.vercel.app";
+const APP_URL = "https://wenzebdd.vercel.app/produits";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -87,6 +88,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col bg-background text-foreground`}
       >
+      <Analytics />
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"

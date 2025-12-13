@@ -42,13 +42,19 @@ export function ProductCard({ product }: ProductCardProps) {
             <Link href={`/produits/${product.slug}`}>
                 <Card className="h-full overflow-hidden border-none shadow-sm transition-all duration-300 hover:shadow-xl dark:bg-card/50">
                     <div className="relative aspect-[4/3] overflow-hidden bg-muted">
-                        <Image
-                            src={product.image}
-                            alt={product.title}
-                            fill
-                            className="object-cover transition-transform duration-500 group-hover:scale-110"
-                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                        />
+                        {product.image ? (
+                            <Image
+                                src={product.image}
+                                alt={product.title}
+                                fill
+                                className="object-cover transition-transform duration-500 group-hover:scale-110"
+                                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                            />
+                        ) : (
+                            <div className="flex h-full w-full items-center justify-center bg-muted">
+                                <span className="text-4xl text-muted-foreground/30">📦</span>
+                            </div>
+                        )}
                         {product.isNew && (
                             <Badge className="absolute left-2 top-2 bg-primary text-primary-foreground shadow-md">
                                 Nouveau
