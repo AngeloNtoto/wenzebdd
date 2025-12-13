@@ -1,19 +1,18 @@
 "use client"
 
-import { useState, useRef, MouseEvent } from "react"
+import { useState, useRef, MouseEvent, ButtonHTMLAttributes } from "react"
 import { Button } from "@/components/ui/button"
 import { Loader2, Check, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 type ButtonState = "idle" | "loading" | "success" | "error"
 
-interface AnimatedButtonProps {
+interface AnimatedButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: React.ReactNode
-  onClick?: () => Promise<void> | void
+  onClick?: (e?: MouseEvent<HTMLButtonElement>) => Promise<void> | void
   variant?: "default" | "outline" | "ghost" | "destructive" | "secondary"
   size?: "default" | "sm" | "lg" | "icon"
   className?: string
-  disabled?: boolean
   state?: ButtonState
   showStateIcon?: boolean
 }
@@ -27,6 +26,7 @@ export function AnimatedButton({
   disabled,
   state: externalState,
   showStateIcon = true,
+  ...props
 }: AnimatedButtonProps) {
   const [internalState, setInternalState] = useState<ButtonState>("idle")
   const [ripples, setRipples] = useState<{ x: number; y: number; id: number }[]>([])
@@ -35,7 +35,20 @@ export function AnimatedButton({
   const state = externalState || internalState
 
   const handleClick = async (e: MouseEvent<HTMLButtonElement>) => {
-    if (!onClick || state === "loading") return
+    // If onClick is provided, we handle it custom.
+    // However, if type="submit", we might not want to preventDefault unless specifically handled?
+    // The current implementation seems to assume it handles all clicks.
+    
+    if (state === "loading") {
+      e.preventDefault()
+      return
+    }
+
+    if (!onClick) {
+       // If no custom onClick, standard behavior (including form submit) proceeds (unless we blocked above)
+       // But wait, if we added onClick prop logic below, we create ripples.
+       // We should create ripples regardless.
+    }
 
     // Create ripple effect
     const button = buttonRef.current
@@ -53,11 +66,13 @@ export function AnimatedButton({
       }, 600)
     }
 
+    if (!onClick) return
+
     // Handle async onClick
     if (onClick.constructor.name === "AsyncFunction") {
       try {
         setInternalState("loading")
-        await onClick()
+        await onClick(e)
         setInternalState("success")
         setTimeout(() => setInternalState("idle"), 2000)
       } catch (error) {
@@ -65,7 +80,7 @@ export function AnimatedButton({
         setTimeout(() => setInternalState("idle"), 2000)
       }
     } else {
-      onClick()
+      onClick(e)
     }
   }
 
@@ -107,6 +122,7 @@ export function AnimatedButton({
       )}
       onClick={handleClick}
       disabled={disabled || state === "loading"}
+      {...props}
     >
       {/* Ripple effects */}
       {ripples.map((ripple) => (

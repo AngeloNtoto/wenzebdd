@@ -1,4 +1,4 @@
-import { Product } from "schema-dts";
+import { Product, WithContext } from "schema-dts";
 
 export function JsonLd<T extends object>({ data }: { data: T }) {
   return (
@@ -9,7 +9,7 @@ export function JsonLd<T extends object>({ data }: { data: T }) {
   );
 }
 
-export function generateProductSchema(product: any, appUrl: string): Product {
+export function generateProductSchema(product: any, appUrl: string): WithContext<Product> {
     const imageUrl = product.image_url?.startsWith('http') 
         ? product.image_url 
         : `${appUrl}/storage/v1/object/public/products/${product.image_url}`;

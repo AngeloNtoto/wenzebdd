@@ -31,7 +31,7 @@ const productSchema = z.object({
     commune: z.string().min(2, "La commune est requise"),
     city: z.string().min(2, "La ville est requise"),
     description: z.string().optional(),
-    is_promoted: z.boolean().default(false),
+    is_promoted: z.boolean().optional(),
     promotion_price: z.string().optional(),
     promotion_ends_at: z.string().optional(),
 })
@@ -53,6 +53,7 @@ export default function NewProductPage() {
             condition: "used",
             description: "",
             city: "Bandundu", // Default value
+            is_promoted: false,
         },
     })
 
@@ -143,7 +144,7 @@ export default function NewProductPage() {
                 is_new: data.condition === "new",
                 description: data.description || "",
                 additional_images: [],
-                is_promoted: data.is_promoted,
+                is_promoted: data.is_promoted || false,
                 promotion_price: data.promotion_price ? Number(data.promotion_price) : undefined,
                 promotion_ends_at: data.promotion_ends_at ? new Date(data.promotion_ends_at).toISOString() : undefined
             })

@@ -22,6 +22,7 @@ export function BottomNav() {
     const pathname = usePathname()
     const { unreadCount: messageCount } = useMessages()
     const [notificationCount, setNotificationCount] = useState(0)
+    const [isMenuOpen, setIsMenuOpen] = useState(false)
     const supabase = createClient()
 
     // Load notification count
@@ -70,8 +71,6 @@ export function BottomNav() {
         return null
     }
 
-    const [isMenuOpen, setIsMenuOpen] = useState(false)
-
     // Secondary items for the Menu Sheet/Drawer
     const menuItems: NavItem[] = [
          {
@@ -100,7 +99,7 @@ export function BottomNav() {
         {
             id: "home",
             label: "Accueil",
-            href: "/produits",
+            href: "/accueil",
             icon: Home,
         },
         {
@@ -126,7 +125,7 @@ export function BottomNav() {
     ]
 
     const isActive = (href: string, id: string) => {
-        if (id === "home") return pathname === "/"
+        if (id === "home") return pathname === "/accueil"
         if (id === "products") return pathname.startsWith("/produits") && pathname !== "/produits/nouveau"
         if (id === "sell") return pathname === "/produits/nouveau"
         if (id === "messages") return pathname.startsWith("/messages")

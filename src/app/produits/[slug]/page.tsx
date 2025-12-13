@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { MapPin, ShieldCheck, Truck } from "lucide-react";
 import { LikeButton } from "@/components/features/like-button";
 import { ShareButton } from "@/components/features/share-button";
@@ -153,14 +154,15 @@ export default async function ProductPage({ params }: ProductPageProps) {
         {/* Image principale */}
         <div className="lg:col-span-2 space-y-8">
           <div className="relative aspect-square md:aspect-video overflow-hidden rounded-2xl border bg-muted shadow-sm">
-            <img
+            <Image
               src={
                 product.image_url ||
                 "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3"
               }
               alt={product.title}
-              className="h-full w-full object-cover hover:scale-105 transition-transform duration-500"
+              className="object-cover hover:scale-105 transition-transform duration-500"
               priority
+              fill
               sizes="(max-width: 768px) 100vw, 50vw"
             />
             {product.is_new && (
